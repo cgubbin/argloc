@@ -1,0 +1,4 @@
+- [x] Inspect upstream source and establish unchanged baseline.
+- [ ] Upgrade dependency/MSRV and implement typed error conversions.
+- [ ] Run regressions, independent numerical controls and compiler/package gates.
+- [ ] Prepare reviewable PR and coordinated argloc release decision.

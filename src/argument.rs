@@ -56,6 +56,36 @@ impl<C: ComplexField, E> From<IntegratorError<C, LogDerivativeError<C, E>>>
     fn from(value: IntegratorError<C, LogDerivativeError<C, E>>) -> Self {
         match value {
             IntegratorError::User(error) => Self::IntegrandEvaluation(error),
+            IntegratorError::UnresolvedRefinement { point } => {
+                Self::Integration(MinimalIntegratorError::UnresolvedRefinement { point })
+            }
+            IntegratorError::UnsupportedPeriodicOption => {
+                Self::Integration(MinimalIntegratorError::UnsupportedPeriodicOption)
+            }
+            IntegratorError::PeriodicRule(error) => {
+                Self::Integration(MinimalIntegratorError::PeriodicRule(error))
+            }
+            IntegratorError::PeriodicEvaluation(error) => match error {
+                quad_rs::BatchEvaluationError::Callback(error) => Self::IntegrandEvaluation(error),
+                quad_rs::BatchEvaluationError::InvalidLimits => {
+                    Self::Integration(MinimalIntegratorError::InvalidPeriodicLimits)
+                }
+                quad_rs::BatchEvaluationError::UnresolvedRefinement => {
+                    Self::Integration(MinimalIntegratorError::UnresolvedPeriodicRefinement)
+                }
+                quad_rs::BatchEvaluationError::Rule(error) => {
+                    Self::Integration(MinimalIntegratorError::PeriodicRule(error))
+                }
+                quad_rs::BatchEvaluationError::WrongBatchLength { expected, actual } => {
+                    Self::Integration(MinimalIntegratorError::WrongPeriodicBatchLength {
+                        expected,
+                        actual,
+                    })
+                }
+                quad_rs::BatchEvaluationError::NonFinite { node_index } => {
+                    Self::Integration(MinimalIntegratorError::NonFinitePeriodicValue { node_index })
+                }
+            },
             IntegratorError::ExceededMaxFunctionEvaluations => {
                 Self::Integration(MinimalIntegratorError::ExceededMaxFunctionEvaluations)
             }
@@ -82,6 +112,20 @@ impl<C: ComplexField, E> From<IntegratorError<C, LogDerivativeError<C, E>>>
 #[derive(thiserror::Error, Debug, PartialEq, Clone)]
 /// Error type for integrator
 pub enum MinimalIntegratorError<T> {
+    #[error("refinement lost previously observed response near {point:?}")]
+    UnresolvedRefinement { point: T },
+    #[error("unsupported periodic integration option")]
+    UnsupportedPeriodicOption,
+    #[error("invalid periodic rule: {0}")]
+    PeriodicRule(quad_rs::RuleError),
+    #[error("invalid periodic evaluation limits")]
+    InvalidPeriodicLimits,
+    #[error("periodic refinement lost previously observed response")]
+    UnresolvedPeriodicRefinement,
+    #[error("periodic batch returned {actual} values for {expected} points")]
+    WrongPeriodicBatchLength { expected: usize, actual: usize },
+    #[error("nonfinite periodic value at node {node_index}")]
+    NonFinitePeriodicValue { node_index: usize },
     #[error("exceeded the maximum number of function evaluations before convergence")]
     ExceededMaxFunctionEvaluations,
     #[error("non-finite error estimate")]
@@ -648,5 +692,43 @@ mod tests {
 
         assert_relative_eq!(normalised.re, 1.0, epsilon = TOL);
         assert_relative_eq!(normalised.im, 0.0, epsilon = TOL);
+    }
+    #[test]
+    fn upstream_numerical_failure_keeps_its_location_and_classification() {
+        use std::convert::Infallible;
+        type C = num_complex::Complex64;
+        let point = C::new(0.25, -0.5);
+        let upstream =
+            IntegratorError::<C, LogDerivativeError<C, Infallible>>::UnresolvedRefinement { point };
+        let converted: ArgumentError<C, Infallible> = upstream.into();
+        assert!(
+            matches!(converted, ArgumentError::Integration(MinimalIntegratorError::UnresolvedRefinement { point: p }) if p == point)
+        );
+    }
+    #[test]
+    fn periodic_failure_conversion_preserves_rule_and_batch_evidence() {
+        use std::convert::Infallible;
+        type C = num_complex::Complex64;
+        type Upstream = IntegratorError<C, LogDerivativeError<C, Infallible>>;
+        let wrong = Upstream::PeriodicEvaluation(quad_rs::BatchEvaluationError::WrongBatchLength {
+            expected: 3,
+            actual: 2,
+        });
+        let converted: ArgumentError<C, Infallible> = wrong.into();
+        assert!(matches!(
+            converted,
+            ArgumentError::Integration(MinimalIntegratorError::WrongPeriodicBatchLength {
+                expected: 3,
+                actual: 2
+            })
+        ));
+        let invalid = Upstream::PeriodicRule(quad_rs::RuleError::InvalidPeriodicRule);
+        let converted: ArgumentError<C, Infallible> = invalid.into();
+        assert!(matches!(
+            converted,
+            ArgumentError::Integration(MinimalIntegratorError::PeriodicRule(
+                quad_rs::RuleError::InvalidPeriodicRule
+            ))
+        ));
     }
 }

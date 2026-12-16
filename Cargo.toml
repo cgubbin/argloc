@@ -1,8 +1,8 @@
 [package]
 name = "argloc"
-version = "0.3.4"
+version = "0.4.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.87"
 description = "adaptive localisation of complex zeros and poles using the argument principle and contour integration"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/cgubbin/argloc"
@@ -16,7 +16,7 @@ path = "src/lib.rs"
 [dependencies]
 nalgebra = "0.33.3"
 num-traits = "0.2.19"
-quad-rs = "0.4.0"
+quad-rs = "0.7.0"
 quadtree_core = "0.4.0"
 thiserror = "2.0.18"
 

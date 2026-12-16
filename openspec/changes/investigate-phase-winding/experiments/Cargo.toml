@@ -1,0 +1,11 @@
+[package]
+name = "argloc-phase-study"
+version = "0.0.0"
+edition = "2024"
+publish = false
+[dependencies]
+argloc = {path="../../../.."}
+quad-rs = "=0.7.0"
+num-complex = "0.4"
+
+[workspace]

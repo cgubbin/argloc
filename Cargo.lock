@@ -13,7 +13,7 @@ dependencies = [
 
 [[package]]
 name = "argloc"
-version = "0.3.4"
+version = "0.4.0"
 dependencies = [
  "approx",
  "nalgebra",
@@ -177,16 +177,16 @@ dependencies = [
 
 [[package]]
 name = "quad-rs"
-version = "0.4.0"
+version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f040468640eba35d831370bf1b4ea6988995e50288c14853865b4b98374ed4f6"
+checksum = "bcc18a33ab718cd67089cea29d9ed714075a8fd5aae0ee3cfe2cd876b5bd3b49"
 dependencies = [
  "nalgebra",
  "num-complex",
  "num-traits",
  "ordered-float",
  "thiserror",
- "trellis-runner",
+ "trellis-runner 0.6.0",
 ]
 
 [[package]]
@@ -197,7 +197,7 @@ checksum = "103cf2185b526885f3d680c30e6d3e85afaafc3a762be2ba2c1c2f8615ae6786"
 dependencies = [
  "num-traits",
  "thiserror",
- "trellis-runner",
+ "trellis-runner 0.4.1",
 ]
 
 [[package]]
@@ -326,6 +326,18 @@ name = "trellis-runner"
 version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "00a6b1a6fa829d5220e493a060e098d7220117f345d53d276884827edb74438b"
+dependencies = [
+ "num-traits",
+ "thiserror",
+ "tokio-util",
+ "tracing",
+]
+
+[[package]]
+name = "trellis-runner"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "63a1a21d660d68ba870021b145622405215456ffd34aecb6b2feecb65aec7895"
 dependencies = [
  "num-traits",
  "thiserror",

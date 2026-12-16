@@ -300,12 +300,16 @@ use quad_rs::{ComplexScalar, IntegrableFloat, IntegrationOutput};
 use quadtree_core::{EvaluationContext, QuadOracle, QuadTreeError, Scaler2D};
 
 pub trait LocatableFloat<C>:
-    ComplexScalar<Complex = C> + Float + FromPrimitive + IntegrableFloat
+    ComplexScalar<Complex = C> + Float + FromPrimitive + IntegrableFloat + quadtree_core::TrellisFloat
 {
 }
 
 impl<T, C> LocatableFloat<C> for T where
-    T: ComplexScalar<Complex = C> + Float + FromPrimitive + IntegrableFloat
+    T: ComplexScalar<Complex = C>
+        + Float
+        + FromPrimitive
+        + IntegrableFloat
+        + quadtree_core::TrellisFloat
 {
 }
 

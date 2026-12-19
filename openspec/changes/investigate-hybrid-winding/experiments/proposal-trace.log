@@ -1,0 +1,1 @@
+TRACE domain=Domain { x0: -1.0, x1: 1.0, y0: -1.0, y1: 1.0 } parent=2 proposed=[0, 1, 1, 0] truth=[Some(0), Some(0), Some(2), Some(0)]

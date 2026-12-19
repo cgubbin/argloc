@@ -1,0 +1,4 @@
+- [x] Reproduce finite-input quotient overflow and retain analytic reference.
+- [ ] Compare maintained/scaled quotient candidates and define support envelope.
+- [ ] Qualify values, errors, count invariance and overhead.
+- [ ] Review bounded production fix and coordinated release scope.

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 — unreleased
+## 0.4.0
 
 - Use quad-rs0.7 for contour integration and declare Rust1.87 as the minimum compiler.
 - Preserve typed unresolved-refinement, rule and batch failures when converting quadrature errors.

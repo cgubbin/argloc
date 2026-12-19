@@ -1,0 +1,5 @@
+DIAGNOSTIC z=Complex { re: 0.0, im: -0.38 } abs_f=1.2800847127006185e146 finite_inputs=true direct=Complex { re: 6.064213006709613e-25, im: -673.6842105263158 } analytic=Complex { re: 6.064213006709612e-25, im: -673.6842105263157 }
+DIAGNOSTIC z=Complex { re: 0.0, im: -0.3581208742694397 } abs_f=5.014788435871806e152 finite_inputs=true direct=Complex { re: 2.5208227682332154e-18, im: -inf } analytic=Complex { re: 2.520822768233215e-18, im: -714.8424411792122 }
+DIAGNOSTIC z=Complex { re: 0.0, im: -0.35 } abs_f=1.7800003648171452e155 finite_inputs=true direct=Complex { re: 0.0, im: NaN } analytic=Complex { re: 9.155274708945156e-16, im: -731.4285714285712 }
+DIAGNOSTIC z=Complex { re: 0.0, im: -0.3 } abs_f=1.416752057684338e173 finite_inputs=true direct=Complex { re: NaN, im: NaN } analytic=Complex { re: 4920.254257272037, im: -426.66666666666623 }
+DIAGNOSTIC z=Complex { re: 0.0, im: -0.2 } abs_f=2.4479257275501372e172 finite_inputs=true direct=Complex { re: 0.0, im: 0.0 } analytic=Complex { re: 1.835376876996134e-43, im: 1.0503063046452781e-42 }

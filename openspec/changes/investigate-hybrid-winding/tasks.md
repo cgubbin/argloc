@@ -1,0 +1,6 @@
+- [x] Complete and verify argloc0.4 release before starting.
+- [x] Record anchored-count, positivity and fixed-function assumptions.
+- [x] Implement isolated research harness and independent truth.
+- [x] Compare baseline, consistency-only and verified-nonempty strategies.
+- [x] Validate fallback/boundary/alias controls and complete costs.
+- [ ] Present scientific review checkpoint; no production adoption without review.
